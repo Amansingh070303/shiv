@@ -22,6 +22,11 @@
     background: #ffd700; 
 }
 
+/* Prevent horizontal scrolling */
+html, body {
+    overflow-x: hidden;
+}
+
 /* Custom Cursor */
 body {
     cursor: default;
@@ -96,4 +101,75 @@ nav.scrolled {
 }
 .dark .form-control::placeholder {
     color: #9ca3af !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-text {
+        font-size: 2rem !important;
+    }
+    
+    .hero-subtext {
+        font-size: 1rem !important;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-buttons a {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .timeline-item {
+        margin-left: 0 !important;
+    }
+    
+    .timeline-item .timeline-content {
+        padding-left: 0 !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .medicine-card {
+        margin-bottom: 1rem;
+    }
+    
+    .counter-section .p-2 {
+        padding: 0.5rem !important;
+    }
+    
+    .counter-section h3 {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Hide cursor glow on touch devices */
+@media (hover: none) and (pointer: coarse) {
+    #cursor-glow {
+        display: none !important;
+    }
+}
+
+/* Timeline responsive */
+@media (max-width: 768px) {
+    .timeline-line {
+        left: 20px !important;
+    }
+    
+    .timeline-item {
+        margin-left: 40px !important;
+    }
+    
+    .timeline-item .timeline-content {
+        padding-left: 0 !important;
+        text-align: left !important;
+    }
 }

@@ -1,7 +1,7 @@
 // script.js
 
 document.addEventListener("DOMContentLoaded", () => {
-    
+
     // --- 1. Loader ---
     window.addEventListener('load', () => {
         const loader = document.getElementById('loader');
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- 2. Dark Mode Toggle ---
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlEl = document.documentElement;
-    
+
     // Check local storage or system preference
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         htmlEl.classList.add('dark');
@@ -59,16 +59,41 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- 4. Custom Cursor Glow ---
     const cursorGlow = document.getElementById('cursor-glow');
     document.addEventListener('mousemove', (e) => {
-        if(cursorGlow) {
+        if (cursorGlow) {
             cursorGlow.style.left = e.clientX + 'px';
             cursorGlow.style.top = e.clientY + 'px';
         }
     });
 
-    // --- 5. Mobile Menu (Simple toggle for demo purposes) ---
+    // --- 5. Mobile Menu ---
     const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileClose = document.getElementById('mobile-menu-close');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
     mobileBtn.addEventListener('click', () => {
-        alert("Mobile menu toggle functionality.");
+        mobileMenu.classList.remove('translate-x-full');
+    });
+
+    mobileClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+    });
+
+    // Close mobile menu when clicking on links
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+    });
+
+    // Mobile theme toggle
+    themeToggleMobile.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        if (htmlEl.classList.contains('dark')) {
+            localStorage.theme = 'dark';
+        } else {
+            localStorage.theme = 'light';
+        }
     });
 
     // --- 6. Form Submission (Bootstrap Validation & Success Modal) ---
@@ -175,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
         delay: 0.5,
         ease: "power4.out"
     });
-    
+
     gsap.from(".hero-subtext", {
         opacity: 0,
         y: 30,
@@ -183,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
         delay: 0.8,
         ease: "power4.out"
     });
-    
+
     gsap.from(".hero-buttons a", {
         opacity: 0,
         y: 20,
@@ -225,7 +250,7 @@ function initThreeJS() {
 
     // Scene setup
     const scene = new THREE.Scene();
-    
+
     // Camera setup
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 30;
@@ -260,16 +285,16 @@ function initThreeJS() {
         });
 
         const mesh = new THREE.Mesh(geometry, material);
-        
+
         // Random position
         mesh.position.x = (Math.random() - 0.5) * 60;
         mesh.position.y = (Math.random() - 0.5) * 40;
         mesh.position.z = (Math.random() - 0.5) * 20;
-        
+
         // Random rotation
         mesh.rotation.x = Math.random() * Math.PI;
         mesh.rotation.y = Math.random() * Math.PI;
-        
+
         // Random size
         const scale = Math.random() * 0.5 + 0.5;
         mesh.scale.set(scale, scale, scale);
@@ -316,3 +341,54 @@ function initThreeJS() {
         renderer.setSize(window.innerWidth, window.innerHeight);
     });
 }
+document.addEventListener("DOMContentLoaded", () => {
+    // ... (aapka pehle se jo code hai, wo waisa hi rehne dein) ...
+
+    // --- Web3Forms AJAX Integration ---
+    const forms = [
+        { id: 'appointmentForm', resultId: 'appointment-result' },
+        { id: 'queryForm', resultId: 'query-result' }
+    ];
+
+    forms.forEach(formObj => {
+        const form = document.getElementById(formObj.id);
+        const result = document.getElementById(formObj.resultId);
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const object = Object.fromEntries(formData);
+                const json = JSON.stringify(object);
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+
+                result.innerHTML = "Please wait...";
+                result.classList.remove('hidden');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Sending...';
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: json
+                })
+                    .then(async (response) => {
+                        let json = await response.json();
+                        if (response.status == 200) {
+                            result.innerHTML = "Success! Message sent.";
+                            form.reset();
+                        } else {
+                            result.innerHTML = "Error: " + json.message;
+                        }
+                    })
+                    .catch(error => { result.innerHTML = "Something went wrong!"; })
+                    .then(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                    });
+            });
+        }
+    });
+});
+
