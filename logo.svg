@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250">
+  <defs>
+    <style>
+      .green { fill: #204c27; }
+      .bg { fill: #fdfaf0; }
+    </style>
+  </defs>
+  <g transform="translate(0, 10)">
+    <!-- Pestle Handle -->
+    <path class="green" d="M 160 110 L 220 50 C 230 40 240 50 230 60 L 170 120 Z" />
+    <path class="green" d="M 215 45 C 225 35 245 55 235 65 C 225 75 205 55 215 45 Z" />
+
+    <!-- Bowl Base -->
+    <path class="green" d="M 70 120 C 70 200 110 200 150 200 C 190 200 230 200 230 120 Z" />
+    <path class="green" d="M 120 200 L 110 220 L 190 220 L 180 200 Z" />
+
+    <!-- Bowl Top Ellipse -->
+    <ellipse cx="150" cy="120" rx="80" ry="25" class="green" />
+    <ellipse cx="150" cy="120" rx="72" ry="18" class="bg" />
+
+    <!-- Left Leaf -->
+    <path class="green" d="M 148 130 C 148 70 90 40 80 50 C 100 65 120 90 142 120 C 130 100 100 80 80 50 C 80 20 130 60 148 130 Z" />
+    
+    <!-- Right Leaf -->
+    <path class="green" d="M 152 130 C 152 60 200 30 210 40 C 190 55 170 80 155 110 C 170 90 200 70 210 40 C 210 10 160 50 152 130 Z" />
+  </g>
+</svg>

@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivarogyam | Premium Ayurvedic & Allopathy Clinic</title>
+    <meta name="description"
+        content="Shivarogyam - Dr. Satyam Singh Rathode. Premium Ayurvedic & Allopathy Consultation in Gwalior.">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS (Used selectively for forms/grid) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        lightBrown: '#c4a484',
+                        beige: '#f5f5dc',
+                        cream: '#fffdd0',
+                        herbalGreen: '#4ade80',
+                        gold: '#ffd700',
+                        darkGreen: '#166534',
+                        darkBrown: '#3e2723'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-beige text-gray-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-200">
+
+    <!-- Loader -->
+    <div id="loader"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-gray-900 transition-opacity duration-500">
+        <div class="spinner-border text-lightBrown" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-lightBrown to-gold z-[1000] w-0">
+    </div>
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow"
+        class="fixed w-8 h-8 rounded-full pointer-events-none transform -translate-x-1/2 -translate-y-1/2 mix-blend-screen bg-lightBrown/30 blur-md z-[9999] hidden md:block">
+    </div>
+
+    <!-- Particles Background container -->
+    <div id="particles-js" class="fixed inset-0 pointer-events-none z-[-1] opacity-40"></div>
+
+    <!-- Section 2: Sticky Navbar -->
+    <nav id="navbar"
+        class="fixed w-full z-[100] transition-all duration-300 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 shadow-sm py-4">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="logo.svg" alt="Shivarogyam Logo" class="h-12 w-auto">
+                <div class="flex flex-col">
+                    <span
+                        class="text-xl md:text-2xl font-heading font-bold text-[#204c27] dark:text-gold uppercase tracking-widest leading-none mt-1">SHIVAROGYAM</span>
+                    <span
+                        class="text-[9px] sm:text-[10px] md:text-xs text-[#204c27] dark:text-gray-300 font-medium tracking-wide">Traditional
+                        science, Modern wellness</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex gap-6 items-center font-medium text-sm">
+                <a href="#home" class="nav-link hover:text-lightBrown transition-colors">Home</a>
+                <a href="#about" class="nav-link hover:text-lightBrown transition-colors">About</a>
+                <a href="#services" class="nav-link hover:text-lightBrown transition-colors">Services</a>
+                <a href="#medicines" class="nav-link hover:text-lightBrown transition-colors">Medicines</a>
+
+                <a href="#gallery" class="nav-link hover:text-lightBrown transition-colors">Customers Gallery</a>
+                <a href="#contact" class="nav-link hover:text-lightBrown transition-colors">Contact</a>
+
+                <button id="theme-toggle"
+                    class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-lg hidden dark:block text-gold"></i>
+                </button>
+
+                <a href="#appointment"
+                    class="px-5 py-2 rounded-full bg-gradient-to-r from-lightBrown to-gold text-white shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">Book
+                    Appointment</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="lg:hidden text-2xl" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars text-darkBrown dark:text-white"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Premium Hero Section (Compact Height) -->
+    <section id="home" class="relative min-h-[85vh] lg:min-h-[80vh] flex items-center justify-center overflow-hidden">
+        <!-- Three.js Canvas Container -->
+        <div id="three-canvas" class="absolute inset-0 z-[1] pointer-events-none"></div>
+
+        <!-- Swiper Hero Slider -->
+        <div class="swiper hero-swiper absolute inset-0 z-[0]">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide relative">
+                    <div class="absolute inset-0 bg-black/50 z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format,compress&w=1200&q=80"
+                        class="w-full h-full object-cover" alt="Ayurveda Herbs">
+                </div>
+                <div class="swiper-slide relative">
+                    <div class="absolute inset-0 bg-black/50 z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format,compress&w=1200&q=80"
+                        class="w-full h-full object-cover" alt="Medical Consultation">
+                </div>
+                <div class="swiper-slide relative">
+                    <div class="absolute inset-0 bg-black/50 z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5e4710189?auto=format,compress&w=1200&q=80"
+                        class="w-full h-full object-cover" alt="Medicines">
+                </div>
+            </div>
+        </div>
+
+        <div class="container relative z-[2] text-center px-4 mt-24">
+            <h1 class="hero-text text-4xl md:text-6xl font-heading font-bold text-white mb-4 drop-shadow-xl">
+                Healing <span class="text-herbalGreen">Naturally</span>,<br> Caring <span
+                    class="text-gold">Completely</span>
+            </h1>
+            <p class="hero-subtext text-lg text-gray-200 mb-8 max-w-2xl mx-auto drop-shadow-md">
+                Experience the perfect blend of ancient Ayurvedic wisdom and modern Allopathy treatments with Dr. Satyam
+                Singh Rathode.
+            </p>
+            <div class="hero-buttons flex flex-wrap gap-3 justify-center">
+                <a href="#appointment"
+                    class="px-6 py-2.5 rounded-full bg-lightBrown text-white font-medium shadow-lg hover:bg-darkBrown transition-all hover:scale-105">Book
+                    Appointment</a>
+                <a href="https://wa.me/910000000000" target="_blank"
+                    class="px-6 py-2.5 rounded-full bg-green-500 text-white font-medium shadow-lg hover:bg-green-600 transition-all hover:scale-105"><i
+                        class="fa-brands fa-whatsapp mr-2"></i>WhatsApp Now</a>
+                <a href="#services"
+                    class="px-6 py-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/50 font-medium hover:bg-white hover:text-darkBrown transition-all hover:scale-105">Explore
+                    Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: About Doctor (Compact Spacing) -->
+    <section id="about" class="py-16 bg-white dark:bg-gray-800 relative z-10 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="relative max-w-md mx-auto lg:mx-0">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-r from-lightBrown to-gold rounded-2xl blur-lg opacity-30">
+                        </div>
+                        <img src="./IMG/drimg.jpeg" alt="Dr. Satyam Singh Rathode"
+                            class="relative rounded-2xl shadow-xl object-cover h-[400px] w-full">
+                        <div
+                            class="absolute -bottom-4 -right-4 bg-white dark:bg-gray-700 p-4 rounded-xl shadow-lg border-l-4 border-lightBrown">
+                            <h3 class="font-bold text-xl text-darkBrown dark:text-gold">3+ Years</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-300">Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">About The
+                        Doctor</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white mb-4">Dr.
+                        Satyam Singh Rathode</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-base mb-6 leading-relaxed">
+                        A dedicated healthcare professional offering a unique integration of traditional Ayurvedic
+                        healing and modern Allopathy medicine. Committed to providing holistic, patient-centered care
+                        for comprehensive wellness.
+                    </p>
+                    <ul class="space-y-3 mb-6 text-gray-600 dark:text-gray-300 text-sm">
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check-circle text-herbalGreen text-lg"></i> Expert in Nadi Pariksha
+                            (Pulse Diagnosis)</li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check-circle text-herbalGreen text-lg"></i> Specialized in chronic
+                            disease management</li>
+                        <li class="flex items-center gap-3"><i
+                                class="fa-solid fa-check-circle text-herbalGreen text-lg"></i> Home-based clinic &
+                            Online Consultations available</li>
+                    </ul>
+                    <a href="#appointment"
+                        class="inline-flex items-center gap-2 text-lightBrown font-bold hover:text-darkBrown dark:hover:text-gold transition-colors text-base group">
+                        Consult Now <i
+                            class="fa-solid fa-arrow-right transform group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Doctor Experience Timeline -->
+    <section class="py-16 bg-beige dark:bg-gray-900 relative z-10 border-t border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Professional
+                    Journey</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white">Doctor Experience
+                </h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto relative">
+                <!-- Timeline Line -->
+                <div
+                    class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-lightBrown/30 transform md:-translate-x-1/2">
+                </div>
+
+                <!-- Experience Item 1 -->
+                <div class="relative flex items-center mb-10 timeline-item" data-aos="fade-up">
+                    <div class="hidden md:block w-1/2 pr-10 text-right">
+                        <h4 class="text-xl font-bold text-darkBrown dark:text-white">Trainee Doctor</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Gwalior Government Hospital</p>
+                    </div>
+                    <div
+                        class="absolute left-8 md:left-1/2 w-12 h-12 bg-white dark:bg-gray-800 border-4 border-lightBrown rounded-full transform -translate-x-1/2 flex items-center justify-center shadow-lg z-10">
+                        <i class="fa-solid fa-user-doctor text-lightBrown"></i>
+                    </div>
+                    <div class="ml-20 md:ml-0 md:w-1/2 md:pl-10">
+                        <div
+                            class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-4 rounded-xl shadow-md border border-white/20 inline-block">
+                            <span class="text-lg font-bold text-gold flex items-center gap-2"><i
+                                    class="fa-solid fa-calendar-check text-sm"></i> 1 Year</span>
+                            <div class="md:hidden mt-2">
+                                <h4 class="text-lg font-bold text-darkBrown dark:text-white">Trainee Doctor</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Gwalior Government Hospital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative flex items-center mb-10 timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ml-20 md:ml-0 md:w-1/2 md:pr-10 md:text-right">
+                        <div
+                            class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-4 rounded-xl shadow-md border border-white/20 inline-block">
+                            <span class="text-lg font-bold text-gold flex items-center gap-2 md:justify-end"><i
+                                    class="fa-solid fa-calendar-check text-sm"></i> 1 Year</span>
+                            <div class="md:hidden mt-2">
+                                <h4 class="text-lg font-bold text-darkBrown dark:text-white">Duty Doctor</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Rani Dulliya Hospital, Bhopal</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-8 md:left-1/2 w-12 h-12 bg-white dark:bg-gray-800 border-4 border-lightBrown rounded-full transform -translate-x-1/2 flex items-center justify-center shadow-lg z-10">
+                        <i class="fa-solid fa-hospital text-lightBrown"></i>
+                    </div>
+                    <div class="hidden md:block w-1/2 pl-10">
+                        <h4 class="text-xl font-bold text-darkBrown dark:text-white">Duty Doctor</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Rani Dulliya Hospital, Bhopal</p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative flex items-center timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hidden md:block w-1/2 pr-10 text-right">
+                        <h4 class="text-xl font-bold text-darkBrown dark:text-white">Senior Duty Doctor</h4>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Narayana Hospital, Gwalior</p>
+                    </div>
+                    <div
+                        class="absolute left-8 md:left-1/2 w-12 h-12 bg-white dark:bg-gray-800 border-4 border-lightBrown rounded-full transform -translate-x-1/2 flex items-center justify-center shadow-lg z-10">
+                        <i class="fa-solid fa-stethoscope text-lightBrown"></i>
+                    </div>
+                    <div class="ml-20 md:ml-0 md:w-1/2 md:pl-10">
+                        <div
+                            class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-4 rounded-xl shadow-md border border-white/20 inline-block">
+                            <span class="text-lg font-bold text-gold flex items-center gap-2"><i
+                                    class="fa-solid fa-calendar-check text-sm"></i> 1 Year</span>
+                            <div class="md:hidden mt-2">
+                                <h4 class="text-lg font-bold text-darkBrown dark:text-white">Senior Duty Doctor</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Narayana Hospital, Gwalior</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 8: Why Choose Us (Counters) -->
+    <section class="py-12 bg-lightBrown text-white relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center" id="counter-section">
+                <div class="p-2">
+                    <i class="fa-solid fa-users text-3xl mb-3 text-gold"></i>
+                    <h3 class="text-3xl font-bold font-heading mb-1"><span class="counter" data-target="500">0</span>+
+                    </h3>
+                    <p class="text-xs uppercase tracking-widest opacity-80">Happy Patients</p>
+                </div>
+                <div class="p-2">
+                    <i class="fa-solid fa-hand-holding-medical text-3xl mb-3 text-gold"></i>
+                    <h3 class="text-3xl font-bold font-heading mb-1"><span class="counter" data-target="100">0</span>%
+                    </h3>
+                    <p class="text-xs uppercase tracking-widest opacity-80">Trusted Advice</p>
+                </div>
+                <div class="p-2">
+                    <i class="fa-solid fa-leaf text-3xl mb-3 text-gold"></i>
+                    <h3 class="text-3xl font-bold font-heading mb-1"><span class="counter" data-target="50">0</span>+
+                    </h3>
+                    <p class="text-xs uppercase tracking-widest opacity-80">Natural Therapies</p>
+                </div>
+                <div class="p-2">
+                    <i class="fa-solid fa-bolt text-3xl mb-3 text-gold"></i>
+                    <h3 class="text-3xl font-bold font-heading mb-1">24/7</h3>
+                    <p class="text-xs uppercase tracking-widest opacity-80">Fast Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Services Section -->
+    <section id="services" class="py-16 bg-cream dark:bg-gray-900 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Our
+                    Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white">Comprehensive
+                    Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Compact Service Cards -->
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-xl text-herbalGreen"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Ayurvedic Care</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Holistic treatments using ancient natural
+                        remedies.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-stethoscope text-xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Allopathy Care</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Modern medical diagnosis and evidence-based
+                        treatments.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-temperature-high text-xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Fever Treatment</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Effective management of acute and chronic
+                        fevers.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <div
+                        class="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spa text-xl text-pink-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Skin Care</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Ayurvedic dermatology for glowing, healthy skin.
+                    </p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-12 h-12 rounded-full bg-yellow-100 dark:bg-yellow-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-child text-xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Child Care</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Gentle and safe pediatric treatments for your
+                        little ones.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-person-dress text-xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Women Wellness</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Specialized care for gynecological and hormonal
+                        health.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bone text-xl text-orange-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Joint Pain</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Arthritis and joint care therapies for better
+                        mobility.</p>
+                </div>
+                <div class="bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-6 rounded-2xl shadow-md border border-white/20 hover:-translate-y-2 transition-transform duration-300 group"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <div
+                        class="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-stomach text-xl text-teal-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-darkBrown dark:text-white mb-2">Digestion Care</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-xs">Treatment for gastric issues and improving gut
+                        health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Medicines Showcase -->
+    <section id="medicines" class="py-16 bg-white dark:bg-gray-800 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Natural
+                    Remedies</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white">Our Products</h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Compact Product Cards -->
+                <div class="medicine-card relative rounded-xl overflow-hidden shadow-md group cursor-pointer" data-tilt
+                    data-tilt-max="10" data-tilt-speed="400" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-40 md:h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format,compress&w=600&q=80"
+                            alt="Liver Care Syrup"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button
+                                class="w-full py-1.5 text-sm bg-lightBrown text-white rounded-md hover:bg-gold transition-colors">Order
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-700 text-center relative z-10">
+                        <h4 class="font-bold text-darkBrown dark:text-white text-sm md:text-base">Liver Care Syrup</h4>
+                    </div>
+                </div>
+
+                <div class="medicine-card relative rounded-xl overflow-hidden shadow-md group cursor-pointer" data-tilt
+                    data-tilt-max="10" data-tilt-speed="400" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-40 md:h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format,compress&w=600&q=80"
+                            alt="Kadha"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button
+                                class="w-full py-1.5 text-sm bg-lightBrown text-white rounded-md hover:bg-gold transition-colors">Order
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-700 text-center relative z-10">
+                        <h4 class="font-bold text-darkBrown dark:text-white text-sm md:text-base">Immunity Kadha</h4>
+                    </div>
+                </div>
+
+                <div class="medicine-card relative rounded-xl overflow-hidden shadow-md group cursor-pointer" data-tilt
+                    data-tilt-max="10" data-tilt-speed="400" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="h-40 md:h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format,compress&w=600&q=80"
+                            alt="Churna"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button
+                                class="w-full py-1.5 text-sm bg-lightBrown text-white rounded-md hover:bg-gold transition-colors">Order
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-700 text-center relative z-10">
+                        <h4 class="font-bold text-darkBrown dark:text-white text-sm md:text-base">Digestive Churna</h4>
+                    </div>
+                </div>
+
+                <div class="medicine-card relative rounded-xl overflow-hidden shadow-md group cursor-pointer" data-tilt
+                    data-tilt-max="10" data-tilt-speed="400" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="h-40 md:h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format,compress&w=600&q=80"
+                            alt="Oil"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button
+                                class="w-full py-1.5 text-sm bg-lightBrown text-white rounded-md hover:bg-gold transition-colors">Order
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-700 text-center relative z-10">
+                        <h4 class="font-bold text-darkBrown dark:text-white text-sm md:text-base">Pain Relief Oil</h4>
+                    </div>
+                </div>
+
+                <div class="medicine-card relative rounded-xl overflow-hidden shadow-md group cursor-pointer col-span-2 lg:col-span-1 mx-auto w-1/2 lg:w-full"
+                    data-tilt data-tilt-max="10" data-tilt-speed="400" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="h-40 md:h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5e4710189?auto=format,compress&w=600&q=80"
+                            alt="Tablets"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </div>
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <button
+                                class="w-full py-1.5 text-sm bg-lightBrown text-white rounded-md hover:bg-gold transition-colors">Order
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-700 text-center relative z-10">
+                        <h4 class="font-bold text-darkBrown dark:text-white text-sm md:text-base">Herbal Tablets</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Section 6: Appointment Form & Patient Query -->
+    <section id="appointment" class="py-16 bg-white dark:bg-gray-900 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="row g-5">
+                <!-- Appointment Form -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div
+                        class="bg-beige dark:bg-gray-800 p-6 md:p-8 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700">
+                        <div class="mb-6">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold text-darkBrown dark:text-white mb-1">
+                                Book Appointment</h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Schedule your visit or online
+                                consultation</p>
+                        </div>
+                        <form id="appointment-form" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Full
+                                        Name</label>
+                                    <input type="text"
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Phone
+                                        Number</label>
+                                    <input type="tel"
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Age</label>
+                                    <input type="number"
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Type</label>
+                                    <select
+                                        class="form-select bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                        <option value="">Select Type</option>
+                                        <option value="clinic">Clinic Visit</option>
+                                        <option value="online">Online Consultation</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Health
+                                        Problem</label>
+                                    <textarea
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        rows="2" required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Date</label>
+                                    <input type="date"
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-xs font-medium dark:text-gray-300 mb-1">Time</label>
+                                    <input type="time"
+                                        class="form-control bg-white dark:bg-gray-700 dark:text-white border-0 shadow-sm rounded-lg p-2.5"
+                                        required>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit"
+                                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-lightBrown to-gold text-white font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">Confirm
+                                        Appointment</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Query / Contact Info -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="h-full flex flex-col justify-between gap-5">
+                        <div
+                            class="bg-gradient-to-br from-lightBrown to-darkBrown p-6 md:p-8 rounded-3xl shadow-xl text-white flex-grow">
+                            <h2 class="text-xl md:text-2xl font-heading font-bold mb-2">Have a Question?</h2>
+                            <p class="mb-5 text-sm opacity-90">Ask the doctor anything about your health or our
+                                treatments.</p>
+                            <form id="query-form" class="needs-validation" novalidate>
+                                <div class="mb-3">
+                                    <input type="text"
+                                        class="form-control form-control-sm bg-white/10 border-white/20 text-white placeholder-white/70 rounded-lg p-2"
+                                        placeholder="Your Name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea
+                                        class="form-control form-control-sm bg-white/10 border-white/20 text-white placeholder-white/70 rounded-lg p-2"
+                                        rows="3" placeholder="Your Query" required></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="px-5 py-2 text-sm bg-white text-darkBrown font-bold rounded-lg hover:bg-gold transition-colors">Send
+                                    Query</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Testimonials Slider -->
+    <section class="py-16 bg-white dark:bg-gray-800 relative z-10 overflow-hidden">
+        <div class="absolute right-0 top-0 w-48 h-48 bg-lightBrown/10 rounded-full blur-3xl"></div>
+        <div class="absolute left-0 bottom-0 w-48 h-48 bg-herbalGreen/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Success
+                    Stories</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white">Patient
+                    Testimonials</h2>
+            </div>
+
+            <div class="swiper testimonials-swiper pb-10">
+                <div class="swiper-wrapper">
+                    <!-- Testimonial 1 -->
+                    <div class="swiper-slide">
+                        <div
+                            class="bg-beige dark:bg-gray-900 p-6 rounded-xl shadow-sm border-l-4 border-lightBrown relative">
+                            <i class="fa-solid fa-quote-right absolute top-4 right-4 text-3xl text-lightBrown/20"></i>
+                            <div class="flex text-gold mb-3 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 mb-5 italic text-sm">"Dr. Satyam's ayurvedic
+                                treatment completely cured my chronic joint pain. The combination of medicines and
+                                therapy worked wonders. Highly recommended!"</p>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-lightBrown rounded-full flex items-center justify-center text-white font-bold">
+                                    R</div>
+                                <div>
+                                    <h5 class="font-bold text-darkBrown dark:text-white m-0 text-sm">Rahul Sharma</h5>
+                                    <span class="text-xs text-gray-500">Gwalior</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="swiper-slide">
+                        <div
+                            class="bg-beige dark:bg-gray-900 p-6 rounded-xl shadow-sm border-l-4 border-lightBrown relative">
+                            <i class="fa-solid fa-quote-right absolute top-4 right-4 text-3xl text-lightBrown/20"></i>
+                            <div class="flex text-gold mb-3 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 mb-5 italic text-sm">"The online consultation was
+                                very smooth. The medicines were delivered to my home, and I saw improvement in my skin
+                                condition within a week."</p>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-lightBrown rounded-full flex items-center justify-center text-white font-bold">
+                                    P</div>
+                                <div>
+                                    <h5 class="font-bold text-darkBrown dark:text-white m-0 text-sm">Priya Singh</h5>
+                                    <span class="text-xs text-gray-500">Indore</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="swiper-slide">
+                        <div
+                            class="bg-beige dark:bg-gray-900 p-6 rounded-xl shadow-sm border-l-4 border-lightBrown relative">
+                            <i class="fa-solid fa-quote-right absolute top-4 right-4 text-3xl text-lightBrown/20"></i>
+                            <div class="flex text-gold mb-3 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 mb-5 italic text-sm">"Very professional and
+                                deeply knowledgeable. The allopathy diagnosis coupled with ayurvedic lifestyle advice is
+                                a unique and effective approach."</p>
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 bg-lightBrown rounded-full flex items-center justify-center text-white font-bold">
+                                    A</div>
+                                <div>
+                                    <h5 class="font-bold text-darkBrown dark:text-white m-0 text-sm">Amit Verma</h5>
+                                    <span class="text-xs text-gray-500">Gwalior</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Customer Wellness Gallery -->
+    <section id="gallery" class="py-16 bg-cream dark:bg-gray-900 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Visual
+                    Journey</span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-darkBrown dark:text-white">Customer Wellness
+                    Gallery</h2>
+            </div>
+
+            <div class="columns-1 sm:columns-2 md:columns-3 gap-3 space-y-3">
+                <div class="relative overflow-hidden rounded-xl group cursor-pointer" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format,compress&w=800&q=80"
+                        alt="Yoga Lifestyle"
+                        class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span
+                            class="text-white font-medium px-4 py-2 border border-white/50 rounded backdrop-blur-sm">Healthy
+                            Lifestyle</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group cursor-pointer" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format,compress&w=800&q=80"
+                        alt="Ayurvedic Herbs"
+                        class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span
+                            class="text-white font-medium px-4 py-2 border border-white/50 rounded backdrop-blur-sm">Natural
+                            Ingredients</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group cursor-pointer" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format,compress&w=800&q=80"
+                        alt="Doctor Consultation"
+                        class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span
+                            class="text-white font-medium px-4 py-2 border border-white/50 rounded backdrop-blur-sm">Patient
+                            Care</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group cursor-pointer" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format,compress&w=600&q=80"
+                        alt="Family Health"
+                        class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span
+                            class="text-white font-medium px-4 py-2 border border-white/50 rounded backdrop-blur-sm">Happy
+                            Families</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl group cursor-pointer" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format,compress&w=800&q=80"
+                        alt="Medicines"
+                        class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span
+                            class="text-white font-medium px-4 py-2 border border-white/50 rounded backdrop-blur-sm">Trusted
+                            Medicines</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 13: Contact Section -->
+    <section id="contact" class="py-16 bg-white dark:bg-gray-800 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="row g-5 items-center">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="mb-6">
+                        <span class="text-lightBrown font-semibold tracking-wider uppercase text-sm mb-1 block">Get in
+                            Touch</span>
+                        <h2 class="text-3xl font-heading font-bold text-darkBrown dark:text-white mb-6">Visit Our Clinic
+                        </h2>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-beige dark:bg-gray-700 flex items-center justify-center text-lightBrown flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-darkBrown dark:text-white text-base">Address</h4>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">Aasth Nagar, Aditya Puram,
+                                    Gwalior,<br>Near Greenwood School</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-beige dark:bg-gray-700 flex items-center justify-center text-lightBrown flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-darkBrown dark:text-white text-base">Contact Number</h4>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">+91 98765 43210<br>+91 99887 76655
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-beige dark:bg-gray-700 flex items-center justify-center text-lightBrown flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-darkBrown dark:text-white text-base">Timing</h4>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">Mon - Sat: 10:00 AM - 2:00
+                                    PM<br>Evening: 5:00 PM - 9:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="rounded-2xl overflow-hidden shadow-lg h-[350px]">
+                        <!-- Embedded Map -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114513.71960244795!2d78.10931535790473!3d26.216399990881206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3976c5d1792291bf%3A0x5d4680bc31e67d20!2sGwalior%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin"
+                            class="w-full h-full border-0" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 14: Footer -->
+    <footer class="bg-darkBrown text-white relative pt-16 pb-8 z-10 overflow-hidden">
+        <div class="absolute inset-0 opacity-10"
+            style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="row g-4 mb-8 border-b border-white/10 pb-8">
+                <div class="col-lg-4">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <img src="logo.svg" alt="Shivarogyam Logo" class="h-14 w-auto bg-[#fdfaf0] rounded-lg p-1">
+                        <div class="flex flex-col">
+                            <span
+                                class="text-2xl font-heading font-bold text-gold uppercase tracking-widest leading-none mt-1">SHIVAROGYAM</span>
+                            <span class="text-[11px] text-gray-300 font-medium tracking-wide">Traditional science,
+                                Modern wellness</span>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 mb-5 pe-lg-5 text-sm">A premium healthcare center blending the ancient
+                        wisdom of Ayurveda with modern Allopathy for comprehensive healing.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-darkBrown transition-colors"><i
+                                class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-darkBrown transition-colors"><i
+                                class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-darkBrown transition-colors"><i
+                                class="fa-brands fa-youtube text-sm"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="font-bold text-base mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-gold transition-colors">About Doctor</a></li>
+                        <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                        <li><a href="#medicines" class="hover:text-gold transition-colors">Medicines</a></li>
+                        <li><a href="#pharmacy" class="hover:text-gold transition-colors">Pharmacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="font-bold text-base mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>Ayurvedic Consultation</li>
+                        <li>Allopathy Treatment</li>
+                        <li>Nadi Pariksha</li>
+                        <li>Panchakarma Therapy</li>
+                        <li>Online Consultation</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <h4 class="font-bold text-base mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-3 text-sm">Subscribe to our newsletter for health tips.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Email address"
+                            class="px-3 py-1.5 text-sm w-full rounded-l-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-gold">
+                        <button type="button"
+                            class="px-3 py-1.5 bg-gold text-darkBrown font-bold rounded-r-lg hover:bg-white transition-colors"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center text-gray-500 text-xs">
+                <p>&copy; 2024 Shivarogyam. All Rights Reserved. Designed by <span class="text-gold">Deepmind AI</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Icons / WhatsApp Sticky -->
+    <a href="https://wa.me/910000000000" target="_blank"
+        class="fixed bottom-6 right-6 w-12 h-12 md:w-14 md:h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-2xl z-[999] hover:scale-110 transition-transform pulse-animation">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <div
+        class="fixed left-0 top-1/2 transform -translate-y-1/2 z-[999] flex flex-col gap-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-1.5 rounded-r-xl shadow-lg border border-l-0 border-gray-200 dark:border-gray-700 hidden md:flex">
+        <a href="#"
+            class="w-8 h-8 rounded-full text-blue-600 flex items-center justify-center hover:bg-blue-100 transition-colors text-lg"><i
+                class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"
+            class="w-8 h-8 rounded-full text-pink-600 flex items-center justify-center hover:bg-pink-100 transition-colors text-lg"><i
+                class="fa-brands fa-instagram"></i></a>
+        <a href="#"
+            class="w-8 h-8 rounded-full text-blue-400 flex items-center justify-center hover:bg-blue-100 transition-colors text-lg"><i
+                class="fa-brands fa-telegram"></i></a>
+    </div>
+
+    <!-- Success Popup Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-2xl rounded-2xl dark:bg-gray-800">
+                <div class="modal-body text-center p-8">
+                    <div
+                        class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-check text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-darkBrown dark:text-white mb-2">Request Submitted!</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-5 text-sm">Thank you. Our team will contact you
+                        shortly.</p>
+                    <button type="button"
+                        class="px-6 py-2 text-sm bg-lightBrown text-white rounded-lg hover:bg-gold transition-colors"
+                        data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Vanilla Tilt for 3D cards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
